@@ -6,6 +6,24 @@ use CodeIgniter\Model;
 
 class GeneraModel extends Model
 {
+    /** Obtiene sin modificar el indicativo de año devuelto por el procedimiento. */
+    public function getPanelYear(array $row): string
+    {
+        foreach ($row as $key => $value) {
+            $key = strtolower(strtr((string) $key, ['á' => 'a', 'ñ' => 'n']));
+            $key = preg_replace('/[^a-z]/', '', $key);
+            if (!in_array($key, ['anio', 'aniodato', 'ano', 'year', 'periodo'], true)) {
+                continue;
+            }
+
+            if (is_scalar($value)) {
+                return trim((string) $value);
+            }
+        }
+
+        return '';
+    }
+
     /**
      * Obtiene el código y la descripción de una actividad económica.
      *

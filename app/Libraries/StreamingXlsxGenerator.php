@@ -77,7 +77,8 @@ class StreamingXlsxGenerator
                 $mode  = 'M' . $modeNumber;
                 $spool = new StreamingXlsxCellSpool($spoolDirectory . DIRECTORY_SEPARATOR . $mode);
                 $companies = 0;
-                $columnIndex = 11;
+                $firstDataColumn = (int) $params['anio'] >= 2023 ? 13 : 11;
+                $columnIndex = $firstDataColumn;
                 $modeStarted = microtime(true);
                 log_message('info', 'Genera_SI: iniciando lectura incremental de {hoja}.', [
                     'hoja' => $mode,
@@ -102,7 +103,8 @@ class StreamingXlsxGenerator
                         $this->appendHeader($spool, $column, $offset, $values[$offset] ?? '');
                     }
                     $this->appendHeader($spool, $column, 9, $company['Sector'] ?? '');
-                    $spool->append(10, $column, 's', $this->asString('Año ' . $params['anio']));
+                    $panelYear = $model->getPanelYear($company);
+                    $spool->append(10, $column, 's', $this->asString($panelYear));
 
                     foreach ($company as $field => $value) {
                         $code = trim((string) $field);
@@ -122,8 +124,7 @@ class StreamingXlsxGenerator
                     $companies++;
                 }
 
-                $spool->append(11, 8, 'n', (string) $companies);
-                $lastDataColumn = $companies > 0 ? 10 + $companies : 0;
+                $lastDataColumn = $companies > 0 ? $firstDataColumn - 1 + $companies : 0;
                 $this->rewriteWorksheet(
                     $this->sheetPath($sourceDirectory, $sheetParts, $mode),
                     $spool,

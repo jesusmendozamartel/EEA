@@ -142,7 +142,7 @@ class Genera extends BaseController
                     ->setBody('No se encontró la plantilla solicitada.');
             }
 
-            if ((string) $params['dnivel'] === '038001') {
+            if ((int) $anio >= 2023 || (string) $params['dnivel'] === '038001') {
                 $dnivelNombre = preg_replace('/[^A-Za-z0-9_-]/', '_', (string) $params['dnivel']);
                 $nombre = ($anio === '2021' && in_array($formato, ['G', 'P'], true))
                     ? 'V_CENEC_2021_' . $formato . '_Plantilla_AE_N104_' . $dnivelNombre . '.xlsx'
@@ -278,7 +278,7 @@ class Genera extends BaseController
                 // ====================================================
                 // B. OBTENER LOS DATOS Y PINTAR CADA EMPRESA
                 // ====================================================
-                $colIndex = 11; // Columna K (11 en índice numerado de Excel)
+                $colIndex = (int) $anio >= 2023 ? 13 : 11; // Desde M para paneles desde 2023; antes desde K.
                 $inicioHoja = microtime(true);
                 try {
                     $inicioConsulta = microtime(true);
@@ -315,7 +315,8 @@ class Genera extends BaseController
                         $sheet->getCell([$colEmpresa, 7])->setValue($values[7] ?? '');
                         $sheet->getCell([$colEmpresa, 8])->setValue($values[8] ?? '');
                         $sheet->getCell([$colEmpresa, 9])->setValue($empresaArray['Sector'] ?? '');
-                        $sheet->getCell([$colEmpresa, 10])->setValueExplicit('Año ' . $anio, DataType::TYPE_STRING);
+                        $anioPanel = $this->Genera_model->getPanelYear($empresaArray);
+                        $sheet->getCell([$colEmpresa, 10])->setValueExplicit($anioPanel, DataType::TYPE_STRING);
 
                         // Copiar los valores cuyas cuentas existen en la plantilla.
                         foreach ($empresaArray as $campo => $valor) {
@@ -346,7 +347,7 @@ class Genera extends BaseController
                         'tipo'       => get_class($e),
                         'codigo'     => (string) $e->getCode(),
                         'mensaje'    => $e->getMessage(),
-                        'procesadas' => (string) max(0, $colIndex - 11),
+                        'procesadas' => (string) max(0, $colIndex - ((int) $anio >= 2023 ? 13 : 11)),
                     ]);
 
                     $excel->disconnectWorksheets();
@@ -363,8 +364,6 @@ class Genera extends BaseController
                     'segundos'  => number_format(microtime(true) - $inicioHoja, 3, '.', ''),
                 ]);
 
-                // Registrar la cantidad de empresas después de recorrer las filas.
-                $sheet->setCellValue('H11', $totalRegistros);
             }
 
             if ($totalEmpresas === 0) {
