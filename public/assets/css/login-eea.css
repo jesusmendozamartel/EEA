@@ -1,0 +1,233 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    font-family: 'Inter', sans-serif;
+}
+
+/* Fondo */
+.login-screen {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    background: url('../media/bg/fondo.jpg') center / 100% 100% no-repeat;
+}
+
+.login-form {
+    position: absolute;
+    inset: 0;
+}
+
+/* Usuario */
+.login-input {
+    position: absolute;
+    left: 19.7%;
+    width: 21.6%;
+    height: 4.8%;
+    min-height: 32px;
+    max-height: 42px;
+    padding: 0 40px 0 55px;
+
+    border: 1.8px solid #168de0;
+    border-radius: 30px;
+    background-color: rgba(255,255,255,.97);
+
+    color: #092d69;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    outline: none;
+}
+
+.login-input::placeholder {
+    color: #173b78;
+    opacity: 1;
+}
+
+.login-input:focus {
+    border-color: #0753b8;
+    box-shadow: 0 0 0 2px rgba(22,141,224,.12);
+}
+
+.username {
+    top: 54%;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23092d69' stroke-width='2'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c.5-4.2 3.3-6.5 8-6.5s7.5 2.3 8 6.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 13px center;
+    background-size: 20px;
+}
+
+/* Contenedor de contraseña */
+.password-field {
+    position: absolute;
+    top: 60%;
+    left: 19.7%;
+    width: 21.6%;
+    height: 4.8%;
+    min-height: 32px;
+    max-height: 42px;
+}
+
+/* Campo contraseña: SIN ojito de fondo */
+.password {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    max-height: none;
+
+    padding: 0 42px 0 55px;
+
+    background-color: rgba(255,255,255,.97);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23092d69' stroke-width='2'%3E%3Crect x='4' y='10' width='16' height='11' rx='2'/%3E%3Cpath d='M8 10V7a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 13px center;
+    background-size: 20px;
+}
+
+/* Ojito funcional */
+.toggle-password {
+    position: absolute;
+    z-index: 3;
+    right: 9px;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 27px;
+    height: 27px;
+    padding: 3px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    background: transparent;
+    color: #092d69;
+    cursor: pointer;
+}
+
+.toggle-password svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.toggle-password:hover {
+    color: #079eea;
+}
+
+/* Botón ingresar */
+.login-submit {
+    position: absolute;
+    top: 66.5%;
+    left: 24.2%;
+    width: 13.6%;
+    height: 6%;
+    min-height: 38px;
+    max-height: 50px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    border: none;
+    border-radius: 35px;
+    background: linear-gradient(110deg, #079eea, #0753c8 55%, #082b83);
+
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+
+    box-shadow: 0 5px 14px rgba(0,65,150,.22);
+    transition: .2s;
+}
+
+.login-submit span {
+    font-size: 20px;
+}
+
+.login-submit:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0,65,150,.3);
+}
+
+/* Error */
+.login-error {
+    position: absolute;
+    z-index: 5;
+    top: 74%;
+    left: 19.7%;
+    width: 21.6%;
+    padding: 9px;
+
+    border-radius: 8px;
+    background: #fff0f0;
+    border: 1px solid #efb1b1;
+    color: #a32121;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* Móviles */
+@media (max-width: 700px) {
+    .login-screen {
+        background-size: auto 100%;
+        background-position: 35% center;
+    }
+
+    .login-input {
+        left: 8%;
+        width: 55%;
+        height: 5%;
+        font-size: 13px;
+        padding-left: 45px;
+    }
+
+    .username {
+        top: 54%;
+    }
+
+    .password-field {
+        left: 8%;
+        top: 60%;
+        width: 55%;
+        height: 5%;
+    }
+
+    .password {
+        width: 100%;
+        height: 100%;
+        padding-left: 45px;
+    }
+
+    .login-submit {
+        left: 18%;
+        top: 66.5%;
+        width: 35%;
+        height: 6%;
+        font-size: 16px;
+    }
+
+    .login-error {
+        left: 8%;
+        width: 55%;
+    }
+}

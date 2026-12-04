@@ -16,9 +16,10 @@ class Login extends BaseController
         return view('main/principal_view');
     }
 
+    
     public function valida()
     {
-        $model = new \App\Models\LoginModel();
+        $model = new LoginModel();
 
         $username = $this->request->getPost('username');
         $password = $this->request->getPost('password');
@@ -31,9 +32,15 @@ class Login extends BaseController
                 'username'  => $username,
                 'logged_in' => true
             ]);
+
+            // Credenciales correctas: ingresar al sistema
+            return redirect()->to(site_url('login/main'));
+
         }
 
-        return $this->response->setJSON($result);
+        // Credenciales incorrectas: regresar al login
+        return redirect()->to(site_url('login'))
+                        ->with('error', 'Usuario o contraseña incorrectos.');
     }
 
     public function logout()

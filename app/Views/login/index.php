@@ -1,105 +1,135 @@
+
+<?php
+$error = session()->getFlashdata('error');
+?>
+
 <!doctype html>
-<html class="no-js" lang="en">
+<html lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sistema de Consultas de la Encuesta Económica Anual - INEI">
 
-    <!-- begin::Head -->
-    <head>
-        <meta charset="utf-8"/>
+    <title>.:DNCN-INEI:. Sistema de Consultas EEA</title>
 
-        <title>.:DNCN-INEI:.Sistema de Consultas de SUNAT</title>
-        <meta name="description" content="Login page example"> 
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-        <!--begin::Fonts -->
-        <script src="https://ajax.googleapis.com/ajax/libs/webfont/1.6.16/webfont.js"></script>
-        <script>
-            WebFont.load({
-                google: {"families": ["Poppins:300,400,500,600,700"]},
-                active: function () {
-                    sessionStorage.fonts = true;
+    <link rel="stylesheet" href="<?= base_url('assets/css/login-eea.css') ?>">
+</head>
+
+<body>
+
+    <main class="login-screen">
+
+        <?php if (!empty($error)): ?>
+            <div class="login-error" role="alert">
+                <?= esc($error) ?>
+            </div>
+        <?php endif; ?>
+
+        <form
+            class="login-form"
+            action="<?= site_url('login/valida') ?>"
+            method="post"
+            autocomplete="on"
+        >
+
+            <?= csrf_field() ?>
+
+            <!-- Usuario -->
+            <input
+                class="login-input username"
+                type="text"
+                id="username"
+                name="username"
+                placeholder="Usuario"
+                aria-label="Usuario"
+                autocomplete="username"
+                required
+                autofocus
+            >
+
+            <!-- Contraseña -->
+            <div class="password-field">
+
+                <input
+                    class="login-input password"
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Contraseña"
+                    aria-label="Contraseña"
+                    autocomplete="current-password"
+                    required
+                >
+
+                <!-- Ojo cerrado por defecto -->
+                <button
+                    type="button"
+                    class="toggle-password"
+                    id="togglePassword"
+                    aria-label="Mostrar contraseña"
+                    aria-pressed="false"
+                    title="Mostrar contraseña"
+                >
+                    <svg id="eyeIcon" viewBox="0 0 24 24">
+                        <path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.5 10.5 0 0 1 12 5c5 0 8.5 4 9.5 7-.4 1.3-1.2 2.4-2.2 3.4M6.2 6.2C3.8 7.7 2.4 10 2 12c.5 2 4 7 10 7 1 0 2-.2 2.9-.5"/>
+                    </svg>
+                </button>
+
+            </div>
+
+            <!-- Ingresar -->
+            <button class="login-submit" type="submit">
+                Ingresar <span>➜</span>
+            </button>
+
+        </form>
+
+    </main>
+
+    <!-- Mostrar / ocultar contraseña -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+
+            const togglePassword = document.getElementById('togglePassword');
+            const password = document.getElementById('password');
+            const eyeIcon = document.getElementById('eyeIcon');
+
+            togglePassword.addEventListener('click', function () {
+
+                const mostrar = password.type === 'password';
+
+                password.type = mostrar ? 'text' : 'password';
+
+                this.setAttribute('aria-pressed', mostrar);
+                this.setAttribute(
+                    'aria-label',
+                    mostrar ? 'Ocultar contraseña' : 'Mostrar contraseña'
+                );
+
+                this.title = mostrar
+                    ? 'Ocultar contraseña'
+                    : 'Mostrar contraseña';
+
+                if (mostrar) {
+                    // Ojo abierto
+                    eyeIcon.innerHTML = `
+                        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    `;
+                } else {
+                    // Ojo cerrado
+                    eyeIcon.innerHTML = `
+                        <path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.2A10.5 10.5 0 0 1 12 5c5 0 8.5 4 9.5 7-.4 1.3-1.2 2.4-2.2 3.4M6.2 6.2C3.8 7.7 2.4 10 2 12c.5 2 4 7 10 7 1 0 2-.2 2.9-.5"/>
+                    `;
                 }
+
             });
-        </script>
-        <!--end::Fonts -->
-        
-        <!--begin::Page Custom Styles(used by this page) --> 
-        <link href="<?php echo base_url(); ?>assets/css/pages/general/login/login-2.css" rel="stylesheet" type="text/css" />
-        <!--end::Page Custom Styles -->
+        });
+    </script>
 
-        <!--begin::Global Theme Styles(used by all pages) -->
-        <link href="<?php echo base_url(); ?>assets/css/style.bundle.css" rel="stylesheet" type="text/css" />
-        <!--end::Global Theme Styles -->
-
-        <!--begin::Layout Skins(used by all pages) -->
-        <!--end::Layout Skins -->
-
-        <link rel="shortcut icon" href="<?php echo base_url(); ?>assets/media/logos/favicon.ico" />
-        <style type="text/css">
-            .form-control {
-                color: #ffe7c3 !important;
-            }  
-            
-        </style>
-    </head>
-    <!-- end::Head -->
-
-    <!-- begin::Body -->
-    <body  style="background-image: url(<?php echo base_url(); ?>assets/media/demos/header.png); background-position: center top; background-size: 100% 180px;"  class="kt-page--loading-enabled kt-page--loading kt-quick-panel--right kt-demo-panel--right kt-offcanvas-panel--right kt-header--fixed kt-header--minimize-menu kt-header-mobile--fixed kt-subheader--enabled kt-subheader--transparent kt-page--loading"  >
-    <!-- begin::Page loader -->
-
-        <!-- end::Page Loader -->        
-        <!-- begin:: Page -->
-        <div class="kt-grid kt-grid--ver kt-grid--root kt-page">
-            <div class="kt-grid kt-grid--hor kt-grid--root kt-login kt-login--v2 kt-login--signin" id="kt_login">
-                <div class="kt-grid__item kt-grid__item--fluid kt-grid kt-grid--hor" style="background-image: url(<?php echo base_url(); ?>assets/media/bg/bg-3.png);">
-                    <div class="kt-grid__item kt-grid__item--fluid kt-login__wrapper">
-                        <div class="kt-login__container">
-                            <div class="kt-login__logo">
-                                <a href="#">
-                                    <img src="<?php echo base_url(); ?>assets/media/logos/logo_eea.png">  	
-                                </a>
-                            </div>
-                            <div class="kt-login__signin">
-                                <div class="kt-login__head">
-                                    <h3 class="kt-login__title">Bienvenido al Sistema de Consultas EEA</h3>
-                                </div>
-                                <form action="<?= site_url('login/valida') ?>" method="post" class="kt-form">
-                                <div class="input-group">
-                                    <input class="form-control" type="text" placeholder="Usuario" id="username" name="username" autocomplete="off" autofocus="">
-                                </div>
-                                <div class="input-group">
-                                    <input class="form-control" type="password" placeholder="Password" id="password" name="password">
-                                </div>
-                                <div class="kt-login__actions">
-                                    <button id="kt_login_signin_submit" class="btn btn-pill kt-login__btn-primary">Ingresar</button>
-                                </div>
-                                </form>
-                            </div>
-                        </div>	
-                    </div>
-                </div>
-            </div>	
-        </div>
-
-        <!-- end:: Page -->
-        <!-- begin::Global Config(global config for global JS sciprts) -->
-        <script>
-            var KTAppOptions = {"colors": {"state": {"brand": "#366cf3", "light": "#ffffff", "dark": "#282a3c", "primary": "#5867dd", "success": "#34bfa3", "info": "#36a3f7", "warning": "#ffb822", "danger": "#fd3995"}, "base": {"label": ["#c5cbe3", "#a1a8c3", "#3d4465", "#3e4466"], "shape": ["#f0f3ff", "#d9dffa", "#afb4d4", "#646c9a"]}}};
-            var base_url = "<?php echo base_url(); ?>";
-        </script>
-        <!-- end::Global Config -->
-
-        <!--begin::Global Theme Bundle(used by all pages) -->
-        <script src="<?php echo base_url(); ?>assets/vendors/global/vendors.bundle.js" type="text/javascript"></script>
-        <script src="<?php echo base_url(); ?>assets/js/scripts.bundle.js" type="text/javascript"></script>
-        <!--end::Global Theme Bundle -->
-
-
-
-
-        <!--begin::Page Scripts(used by this page) -->
-        <script src="<?php echo base_url(); ?>assets/js/pages/login/login-general.js" type="text/javascript"></script>
-        <!--end::Page Scripts -->
-
-        <script src="<?php echo base_url(); ?>assets/vendors/general/jquery-validation/dist/localization/messages_es_PE.min.js" type="text/javascript"></script>
-    </body>
+</body>
 </html>
